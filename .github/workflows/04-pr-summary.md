@@ -15,9 +15,17 @@ permissions:
   copilot-requests: write
 engine: copilot
 timeout-minutes: 8
+checkout: false
 tools:
+  bash: false
+  cli-proxy: false
+  edit: false
   github:
-    toolsets: [repos, pull_requests]
+    github-token: ${{ secrets.GITHUB_TOKEN }}
+    min-integrity: none
+    allowed-repos: public
+    toolsets: [pull_requests]
+    allowed: [pull_request_read]
 safe-outputs:
   add-comment:
     max: 1
