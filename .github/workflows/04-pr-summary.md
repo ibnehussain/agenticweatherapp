@@ -6,7 +6,7 @@ description: Summarizes each pull request for reviewers. Level 4 of 10.
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review]
-    branches: [main, demo]
+    branches: [main, demo,demo3,demno4]
   skip-bots: ["dependabot[bot]"]
 if: ${{ github.event.pull_request.draft == false }}
 permissions:
