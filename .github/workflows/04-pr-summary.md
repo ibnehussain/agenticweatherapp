@@ -6,7 +6,7 @@ description: Summarizes each pull request for reviewers. Level 4 of 10.
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review]
-    branches: [main, demo,demo3,demno4]
+    branches: [main, demo]
   skip-bots: ["dependabot[bot]"]
 if: ${{ github.event.pull_request.draft == false }}
 permissions:
@@ -33,8 +33,9 @@ Post one comment with these parts:
 **What changed** - two or three bullets, one per behavior change, not one per file.
 
 **Risk** - one of `low`, `medium`, `high`, with one sentence of reason.
-Mark `high` when the change touches `services/weather_service.py`, `services/geocode_service.py`,
-`.github/workflows/`, or `requirements.txt`.
+- high: services/, geocode/weather service, workflows, or requirements.txt changed
+- medium: routes/ or tests/ changed
+- low: otherwise
 
 **Tests** - did the pull request add or change anything under `tests/`? If it changes
 `routes/` or `services/` and adds no test, say so.
