@@ -1,4 +1,4 @@
-# Agentic Weather App
+# Agentic Weather App for Agentic Demo
 
 A lightweight Flask weather dashboard that uses the [Open-Meteo](https://open-meteo.com/) APIs to resolve a city name and display its current weather.
 
@@ -152,11 +152,11 @@ agenticweatherapp/
 
 ## How It Works
 
-1. The browser sends a city name to `/api/weather`.
-2. The server geocodes the city with Open-Meteo.
-3. The coordinates are sent to the Open-Meteo Forecast API.
-4. WMO weather codes are converted into descriptions and icons.
-5. The normalized result is cached in memory for five minutes.
-6. The dashboard renders the result and applies a matching theme.
+1. The dashboard submits the selected city to `/api/weather`.
+2. The server uses Open-Meteo's Geocoding API to find matching coordinates.
+3. It retrieves the latest forecast for those coordinates from the Open-Meteo Forecast API.
+4. WMO weather codes are translated into readable conditions and icons.
+5. The normalized response is stored in the in-memory cache for five minutes.
+6. The browser displays the weather data and updates the theme to match the conditions.
 
-No API key is required by the current implementation.
+This implementation does not require an API key.
