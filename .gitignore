@@ -24,3 +24,11 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
+# Logs
+.github/aw/logs/
+.github/workflows/.github/aw/logs/
+.github/aw/logs/**/*.log
+.github/aw/logs/**/*.out
+.github/aw/logs/**/*.err
+*.out
+*.err
