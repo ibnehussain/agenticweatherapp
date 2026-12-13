@@ -1,7 +1,7 @@
 # Weather App
 
 A Flask-based weather dashboard that fetches current weather data by city using Open-Meteo APIs.
-
+hi team
 ## Features
 - Search current weather by city
 - Weather condition icon and description
