@@ -44,8 +44,8 @@ tools:
     # This disables the default public-repository integrity filter for this tool.
     min-integrity: none
     allowed-repos: public
-    toolsets: [pull_requests]
-    allowed: [pull_request_read]
+    toolsets: [pull_requests, actions]
+    allowed: [pull_request_read, list_pull_requests, actions_get, actions_list, get_job_logs]
 safe-outputs:
   add-comment:
     target: "*"
