@@ -16,7 +16,7 @@ The page provides a city search, weather condition icon, temperature, humidity, 
 
 ## Technology
 
-- Python 3.9+
+- Python 3.9 or higher
 - Flask
 - Requests
 - Open-Meteo Geocoding and Forecast APIs
