@@ -6,13 +6,13 @@ The page provides a city search, weather condition icon, temperature, humidity, 
 
 ## Features
 
-- City geocoding through Open-Meteo
-- Current temperature, humidity, wind speed, and condition
-- Celsius and Fahrenheit support
-- Five-minute in-memory response cache
-- Dynamic weather and temperature themes
-- Keyboard-friendly search with Enter-key support
-- Loading, validation, and network error states
+- Resolves city names to geographic coordinates with Open-Meteo
+- Displays current temperature, humidity, wind speed, and conditions
+- Supports Celsius and Fahrenheit units
+- Caches API responses in memory for five minutes
+- Adjusts themes based on weather and temperature
+- Supports city search by pressing Enter
+- Provides loading, validation, and network error feedback
 
 ## Technology
 
