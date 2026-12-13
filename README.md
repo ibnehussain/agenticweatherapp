@@ -126,21 +126,28 @@ The tests cover the homepage, static assets, health and version endpoints, route
 ## Project Structure
 
 ```text
-app.py                         Flask application and page routes
-routes/
-  weather_routes.py            /api/weather endpoint
-services/
-  geocode_service.py           City-to-coordinate lookup
-  weather_service.py           Forecast retrieval and normalization
-  weather_codes.py             WMO weather-code descriptions and icons
-  cache.py                     In-memory TTL cache
-templates/
-  index.html                   Weather dashboard template
-static/
-  css/style.css                Dashboard styles and themes
-  js/app.js                    Browser-side search and rendering
-tests/
-  test_app.py                  Flask route tests
+agenticweatherapp/
+├── app.py                     Flask app factory and entry point
+├── requirements.txt           Python dependencies
+├── README.md                  Project setup and API documentation
+├── routes/
+│   ├── __init__.py
+│   └── weather_routes.py      GET /api/weather endpoint
+├── services/
+│   ├── __init__.py
+│   ├── cache.py               In-memory TTL cache
+│   ├── geocode_service.py     City-to-coordinate lookup
+│   ├── weather_codes.py       WMO code descriptions and icons
+│   └── weather_service.py     Forecast retrieval and normalization
+├── templates/
+│   └── index.html             Weather dashboard template
+├── static/
+│   ├── css/style.css          Responsive styles and dynamic themes
+│   └── js/app.js              Search and result-rendering logic
+├── tests/
+│   └── test_app.py            Flask route and asset tests
+└── docs/
+    └── handoff.md             Project handoff notes
 ```
 
 ## How It Works
