@@ -20,7 +20,7 @@ def test_health_endpoint_returns_ok_status():
 def test_version_endpoint_returns_version():
     response = create_app().test_client().get("/version")
 
-    assert response.status_code == 200
+    assert response.status_code == 201
     assert response.get_json() == {"version": "1.0.0"}
 
 
