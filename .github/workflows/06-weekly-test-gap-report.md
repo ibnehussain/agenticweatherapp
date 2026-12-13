@@ -22,7 +22,7 @@ steps:
     run: pip install -r requirements.txt pytest==9.1.1 pytest-cov==4.1.0
 tools:
   bash:
-    - "python -m pytest:*"
+    - "pytest:*"
     - "cat"
     - "grep"
     - "ls"
@@ -38,8 +38,8 @@ safe-outputs:
 
 # Weekly test gap report
 
-Run `python -m pytest --cov=app --cov=routes --cov=services --cov-report=term-missing -q`.
-
+Run `pytest -o pythonpath=. --cov=app --cov=routes --cov=services --cov-report=term-missing -q`.
+Do not add cd, pipes, redirects, or shell expansions.
 Then write one issue:
 
 1. Result: passed, failed, total, and the overall coverage percent.
