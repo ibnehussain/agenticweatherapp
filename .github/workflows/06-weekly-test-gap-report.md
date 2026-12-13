@@ -28,6 +28,7 @@ tools:
     - "ls"
     - "head"
 safe-outputs:
+  report-failure-as-issue: false
   create-issue:
     title-prefix: "[test-gaps] "
     labels: [tests, automated]
