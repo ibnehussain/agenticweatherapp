@@ -31,11 +31,21 @@ permissions:
   security-events: read
   copilot-requests: write
 timeout-minutes: 10
-# Expose GitHub repository data, Actions logs, and code security findings to the agent.
+# Disable checkout, shell, CLI proxy, and editing for the agent.
+checkout: false
 tools:
+  bash: false
+  cli-proxy: false
+  edit: false
   github:
-    toolsets: [default, actions, code_security]
-# Constrain side effects to one PR comment; `noop` is used when no matching PR exists.
+    # Use the workflow token and expose only PR reads from public repositories.
+    github-token: ${{ secrets.GITHUB_TOKEN }}
+    # PR diffs and file lists have none integrity and can contain untrusted input.
+    # This disables the default public-repository integrity filter for this tool.
+    min-integrity: none
+    allowed-repos: public
+    toolsets: [pull_requests]
+    allowed: [pull_request_read]
 safe-outputs:
   add-comment:
     target: "*"
