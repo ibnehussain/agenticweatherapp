@@ -28,6 +28,8 @@ tools:
     - "ls"
     - "head"
 safe-outputs:
+  # Disable automatic workflow-failure issues; run failures remain visible in Actions.
+  # The create-issue output below can still publish the weekly test gap report.
   report-failure-as-issue: false
   create-issue:
     title-prefix: "[test-gaps] "
