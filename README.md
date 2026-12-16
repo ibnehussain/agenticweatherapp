@@ -1,4 +1,4 @@
-# Agentic Weather App
+# Agentic Weather App for Agentic Demo
 
 A lightweight Flask weather dashboard that uses the [Open-Meteo](https://open-meteo.com/) APIs to resolve a city name and display its current weather.
 
@@ -6,17 +6,17 @@ The page provides a city search, weather condition icon, temperature, humidity, 
 
 ## Features
 
-- City geocoding through Open-Meteo
-- Current temperature, humidity, wind speed, and condition
-- Celsius and Fahrenheit support
-- Five-minute in-memory response cache
-- Dynamic weather and temperature themes
-- Keyboard-friendly search with Enter-key support
-- Loading, validation, and network error states
+- Resolves city names to geographic coordinates with Open-Meteo
+- Displays current temperature, humidity, wind speed, and conditions
+- Supports Celsius and Fahrenheit units
+- Caches API responses in memory for five minutes
+- Adjusts themes based on weather and temperature
+- Supports city search by pressing Enter
+- Provides loading, validation, and network error feedback
 
 ## Technology
 
-- Python 3.9+
+- Python 3.9 or higher
 - Flask
 - Requests
 - Open-Meteo Geocoding and Forecast APIs
@@ -126,30 +126,37 @@ The tests cover the homepage, static assets, health and version endpoints, route
 ## Project Structure
 
 ```text
-app.py                         Flask application and page routes
-routes/
-  weather_routes.py            /api/weather endpoint
-services/
-  geocode_service.py           City-to-coordinate lookup
-  weather_service.py           Forecast retrieval and normalization
-  weather_codes.py             WMO weather-code descriptions and icons
-  cache.py                     In-memory TTL cache
-templates/
-  index.html                   Weather dashboard template
-static/
-  css/style.css                Dashboard styles and themes
-  js/app.js                    Browser-side search and rendering
-tests/
-  test_app.py                  Flask route tests
+agenticweatherapp/
+├── app.py                     Flask app factory and entry point
+├── requirements.txt           Python dependencies
+├── README.md                  Project setup and API documentation
+├── routes/
+│   ├── __init__.py
+│   └── weather_routes.py      GET /api/weather endpoint
+├── services/
+│   ├── __init__.py
+│   ├── cache.py               In-memory TTL cache
+│   ├── geocode_service.py     City-to-coordinate lookup
+│   ├── weather_codes.py       WMO code descriptions and icons
+│   └── weather_service.py     Forecast retrieval and normalization
+├── templates/
+│   └── index.html             Weather dashboard template
+├── static/
+│   ├── css/style.css          Responsive styles and dynamic themes
+│   └── js/app.js              Search and result-rendering logic
+├── tests/
+│   └── test_app.py            Flask route and asset tests
+└── docs/
+    └── handoff.md             Project handoff notes
 ```
 
 ## How It Works
 
-1. The browser sends a city name to `/api/weather`.
-2. The server geocodes the city with Open-Meteo.
-3. The coordinates are sent to the Open-Meteo Forecast API.
-4. WMO weather codes are converted into descriptions and icons.
-5. The normalized result is cached in memory for five minutes.
-6. The dashboard renders the result and applies a matching theme.
+1. The dashboard submits the selected city to `/api/weather`.
+2. The server uses Open-Meteo's Geocoding API to find matching coordinates.
+3. It retrieves the latest forecast for those coordinates from the Open-Meteo Forecast API.
+4. WMO weather codes are translated into readable conditions and icons.
+5. The normalized response is stored in the in-memory cache for five minutes.
+6. The browser displays the weather data and updates the theme to match the conditions.
 
-No API key is required by the current implementation.
+This implementation does not require an API key.

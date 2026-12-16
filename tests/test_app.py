@@ -44,4 +44,4 @@ def test_homepage_static_assets_are_available():
 
     for asset_path in ("css/style.css", "js/app.js"):
         response = client.get(f"/static/{asset_path}")
-        assert response.status_code == 200
+        assert response.status_code == 201
